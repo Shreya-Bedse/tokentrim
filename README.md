@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim (by Meterline)
 
-## Getting Started
+**TokenTrim** is a free, zero-login LLM cost optimizer built for engineering leads and startup founders running production AI workloads across OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and open-weight Llama models. Describe your workloads in plain English (or enter token volumes manually) to get an instant, non-double-counted breakdown of model downgrades, complexity routing, prompt caching, batch pricing, and Meterline committed-capacity savings, complete with a shareable public report URL.
 
-First, run the development server:
+- **Live Deployed URL:** `[PENDING — deploy to Vercel and paste https://your-app.vercel.app here]`
+- **Demo Video:** `[PENDING — record 60–90s walkthrough after deployment]`
 
+## Screenshots
+
+> Add screenshots captured from your deployed URL before final submission:
+> 1. `[Placeholder: Plain-English Intake + Extracted Field Review with Inferred Badges]`
+> 2. `[Placeholder: Results Dashboard — Headline Savings, Lever Chart & Per-Line Top-3 Comparison]`
+> 3. `[Placeholder: Public Share Page (/r/[id]) + Dynamic Open Graph Card Preview]`
+
+## Quick Start
+
+### 1. Install & Run Locally
 ```bash
+git clone <your-repo-url>
+cd tokentrim
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open http://localhost:3000.
+
+> Note: TokenTrim works out of the box even with no API keys configured — the plain-English AI box cleanly falls back to the manual form, and reports persist to `.tokentrim-local-db.json` in local dev.
+
+### 2. Run Lint, Typecheck, Tests, and Production Build
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Supabase & Production Deployment (Vercel)
+1. Create a Supabase project and execute [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor.
+2. Push this repository to GitHub and import it into Vercel.
+3. Add the environment variables below in Vercel Project Settings, then deploy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required? | Purpose |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | For AI intake | Server-side Google Gemini Flash key for `/api/intake` |
+| `GEMINI_MODEL` | Optional | Defaults to `gemini-2.5-flash` |
+| `SUPABASE_URL` | For prod DB | Supabase project REST URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | For prod DB | Server-only service role key (never exposed to client) |
+| `RESEND_API_KEY` | For email | Transactional email delivery of report links |
+| `RESEND_FROM_EMAIL` | Optional | Verified sender address for Resend |
 
-## Learn More
+## Decisions (5 Key Trade-offs)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Sequential lever math instead of independent discounts** — Multiplying downgrade, caching, and batch discounts separately double-counts savings on tokens that a model switch already eliminated. TokenTrim evaluates `Downgrade → Routing → Caching → Batch → Meterline 20%` sequentially, even though it produces smaller (more honest) headline numbers.
+2. **Gemini Flash restricted strictly to intake parsing** — LLMs are great at turning `"40k chats/mo with a long system prompt"` into JSON fields, and bad at arithmetic. Keeping cost math 100% deterministic TypeScript eliminates hallucinated bills and keeps unit tests exact.
+3. **Mandatory user review before calculation after AI intake** — Jumping straight from plain English to a dollar savings figure hides wrong token assumptions. Showing extracted fields with `Inferred` badges first builds user trust and surfaces estimation uncertainty before the user trusts the report.
+4. **Separate `leads` and `reports` tables in Postgres** — Storing `email` and `company_name` in `leads` with a foreign key to `reports` (instead of columns on `reports`) makes it structurally impossible for `/r/[id]` or `GET /api/reports/[id]` to leak PII on a public link.
+5. **Custom SVG/Tailwind bars instead of a client charting library** — Skipping Recharts/Chart.js removes ~120KB+ of client bundle JS, improves mobile Lighthouse Performance and TBT, and lets us pair every bar with native `role="progressbar"` accessibility attributes.
