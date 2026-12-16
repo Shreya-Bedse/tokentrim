@@ -25,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
+    "picomatch": "^4.0.7",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vite": "^8.4.4",
