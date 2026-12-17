@@ -26,3 +26,21 @@
 **Stuck on:** ...
 **Tomorrow:** ...
 -->
+## Day 2 — 2026-12-16
+**Hours worked:**  [Your actual hours]
+
+**Shipped today:**
+- Configured Supabase.
+- Configured Resend email service.
+- Tested the application locally.
+- Worked on external service integration.
+
+**Learned:**
+- How Supabase database configuration works.
+- How transactional email delivery works.
+
+**Stuck on:**
+- Resolving email sender configuration.
+
+**Tomorrow:**
+- Test AI parsing and cost calculations.
