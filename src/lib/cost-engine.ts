@@ -287,7 +287,10 @@ export function optimizeWorkloadLine(line: WorkloadLineInput): LineOptimizationR
     const smallCandidates = MODEL_CATALOG.filter(
       (m) =>
         m.id !== recommendedModel.id &&
-        m.taskTiers[normalizedLine.taskType] !== 'not_recommended' &&
+        meetsQualityRequirement(
+  m.taskTiers[normalizedLine.taskType],
+  normalizedLine.qualityRequirement
+) &&
         m.contextWindow >= totalTokensPerRequest &&
         computeListMonthlyCost(
           m,
