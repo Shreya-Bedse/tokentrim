@@ -128,16 +128,19 @@ export async function POST(request: NextRequest) {
     });
 
     if (!geminiResponse.ok) {
-      return NextResponse.json(
-        {
-          error:
-            'Could not parse description right now due to an upstream model error. Please enter your workload manually below.',
-          fallbackToManual: true,
-          code: 'UPSTREAM_ERROR',
-        },
-        { status: 502 }
-      );
-    }
+  const errorDetails = await geminiResponse.text();
+
+  console.error('Gemini API Error:', geminiResponse.status, errorDetails);
+
+  return NextResponse.json(
+    {
+      error: 'Gemini API request failed. Check the server terminal.',
+      fallbackToManual: true,
+      code: 'UPSTREAM_ERROR',
+    },
+    { status: 502 }
+  );
+}
 
     const payload = (await geminiResponse.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;

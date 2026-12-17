@@ -138,23 +138,12 @@ Convert the user's plain-English description of their LLM usage into a JSON obje
 
 Valid catalog model IDs: ${catalogSummary}
 
+
 Mapping & estimation rules:
-- Map legacy or generic names to current catalog IDs and include "modelId" in inferredFields:
-  - "GPT-4", "GPT-4o", "GPT-4-class", "OpenAI flagship" -> provider "openai", modelId "gpt-6.3-astra"
-  - "GPT-4o-mini", "GPT-3.5", "small OpenAI" -> provider "openai", modelId "gpt-6-luna"
-  - "Claude", "Claude Sonnet" -> provider "anthropic", modelId "claude-sonnet-5-5"
-  - "Claude Opus" -> provider "anthropic", modelId "claude-opus-5-5"
-  - "Claude Haiku" -> provider "anthropic", modelId "claude-haiku-5-5"
-  - "Gemini Pro" -> provider "google", modelId "gemini-4-carbon"
-  - "Gemini Flash" -> provider "google", modelId "gemini-4-hydrogen"
-  - "Llama", "Llama 70B" -> provider "groq", modelId "llama-4-maverick"
-- If token counts aren't given:
-  - Chat / support bot: avgInputTokens 1500 (2800 if "long system prompt"), avgOutputTokens 350
-  - Classification / tagging / extraction: avgInputTokens 600, avgOutputTokens 60
-  - Summarisation: avgInputTokens 3000, avgOutputTokens 300
-  - Code generation: avgInputTokens 2500, avgOutputTokens 800
-  - RAG / Q&A: avgInputTokens 3500, avgOutputTokens 400
-  - Agentic / multi-step: avgInputTokens 4500, avgOutputTokens 900
-- If qualityRequirement isn't stated: default to "good_enough" for chat/RAG/code/summarisation, "cheapest_that_works" for classification/tagging, "must_stay_frontier" only if user says quality is critical or complex agentic.
-- Return ONLY valid JSON. Do not include markdown fences or commentary outside the JSON.`;
+- Use the exact model ID from the catalog only when the user explicitly names a model that matches it.
+- Never claim that an older or external model is equivalent to a different catalog model.
+- If the user names a model that is not in the catalog, use the closest available model from the same provider only as an estimate, and include "modelId" in inferredFields.
+- If the exact model is unknown and the provider is also unknown, use OpenAI's mid-tier model only as an estimate and include "provider" and "modelId" in inferredFields.
+- Clearly mention model assumptions in notes.
+`;
 }
