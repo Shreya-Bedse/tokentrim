@@ -76,9 +76,11 @@ export async function POST(request: NextRequest) {
       savingsBand: reportRecord.report.savingsBand,
       alertOptIn: data.alertOptIn,
     });
-    if (!emailResult.sent) {
-  console.error('TOKENTRIM EMAIL FAILED:', emailResult.reason);
-}
+   console.log('TOKENTRIM EMAIL RESULT:', {
+  sent: emailResult.sent,
+  provider: emailResult.provider,
+  reason: emailResult.reason,
+});
 
     return NextResponse.json({
       ok: true,
