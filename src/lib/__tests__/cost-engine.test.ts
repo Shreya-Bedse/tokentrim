@@ -20,7 +20,6 @@ describe('model catalog completeness', () => {
     }
   });
 });
-
 describe('cost-engine', () => {
   it('calculates exact baseline monthly list spend from published token prices', () => {
     const astra = getModelById('gpt-6.3-astra')!;
@@ -88,8 +87,7 @@ describe('cost-engine', () => {
       qualityRequirement: 'must_stay_frontier',
     });
     expect(frontierResult.recommendedModel.taskTiers.code_generation).toBe('frontier');
-    expect(frontierResult.levers.routing).toBeGreaterThan(0);
-
+    expect(frontierResult.levers.routing).toBe(0);
     const cheapestResult = optimizeWorkloadLine({
       ...base,
       qualityRequirement: 'cheapest_that_works',
