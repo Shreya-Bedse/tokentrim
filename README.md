@@ -25,7 +25,7 @@
 
 ### 1. Install & Run Locally
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Shreya-Bedse/tokentrim.git
 cd tokentrim
 npm install
 cp .env.example .env.local
