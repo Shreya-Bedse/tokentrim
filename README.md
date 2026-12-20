@@ -21,7 +21,25 @@
 
 ### Public Share Report
 ![TokenTrim Public Share Report](screenshots/public-share-report.png)
+
+## Lighthouse Mobile Audit
+
+TokenTrim was tested using Google Chrome Lighthouse in Mobile mode.
+
+| Category | Score |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 96 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+All four categories achieved excellent scores.
+
+![Lighthouse Mobile Audit](screenshots/lighthouse-mobile.png)
+
 ## Quick Start
+
+
 
 ### 1. Install & Run Locally
 ```bash
