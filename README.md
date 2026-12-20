@@ -2,16 +2,25 @@
 
 **TokenTrim** is a free, zero-login LLM cost optimizer built for engineering leads and startup founders running production AI workloads across OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and open-weight Llama models. Describe your workloads in plain English (or enter token volumes manually) to get an instant, non-double-counted breakdown of model downgrades, complexity routing, prompt caching, batch pricing, and Meterline committed-capacity savings, complete with a shareable public report URL.
 
-- **Live Deployed URL:** `[PENDING — deploy to Vercel and paste https://your-app.vercel.app here]`
-- **Demo Video:** `[PENDING — record 60–90s walkthrough after deployment]`
+-  **Live Deployed URL:** https://tokentrim-deployment.vercel.app/
+-  **Demo Video:** [Watch TokenTrim Demo](https://drive.google.com/file/d/1sLU1C1fYuAXWUbIW_jU39Hu4I3hpRKkB/view?usp=sharing)
 
 ## Screenshots
 
-> Add screenshots captured from your deployed URL before final submission:
-> 1. `[Placeholder: Plain-English Intake + Extracted Field Review with Inferred Badges]`
-> 2. `[Placeholder: Results Dashboard — Headline Savings, Lever Chart & Per-Line Top-3 Comparison]`
-> 3. `[Placeholder: Public Share Page (/r/[id]) + Dynamic Open Graph Card Preview]`
+### Homepage
+![TokenTrim Homepage](screenshots/homepage.png)
 
+### AI Intake / Workload Input
+![TokenTrim Workload Input](screenshots/workload-input.png)
+
+### Results Dashboard
+![TokenTrim Results](screenshots/results.png)
+
+### Email Confirmation
+![TokenTrim Email Confirmation](screenshots/email-confirmation.png)
+
+### Public Share Report
+![TokenTrim Public Share Report](screenshots/public-share-report.png)
 ## Quick Start
 
 ### 1. Install & Run Locally
@@ -57,3 +66,6 @@ npm run build
 3. **Mandatory user review before calculation after AI intake** — Jumping straight from plain English to a dollar savings figure hides wrong token assumptions. Showing extracted fields with `Inferred` badges first builds user trust and surfaces estimation uncertainty before the user trusts the report.
 4. **Separate `leads` and `reports` tables in Postgres** — Storing `email` and `company_name` in `leads` with a foreign key to `reports` (instead of columns on `reports`) makes it structurally impossible for `/r/[id]` or `GET /api/reports/[id]` to leak PII on a public link.
 5. **Custom SVG/Tailwind bars instead of a client charting library** — Skipping Recharts/Chart.js removes ~120KB+ of client bundle JS, improves mobile Lighthouse Performance and TBT, and lets us pair every bar with native `role="progressbar"` accessibility attributes.
+
+
+
